@@ -25,6 +25,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
 import javafx.scene.paint.Color;
+import javafx.application.Platform;
 
 /**
  * FXML Controller class
@@ -58,11 +59,46 @@ public class ConsoleController implements Initializable {
             this.dialogue("Syntax error in entered command");
         }
         else {
-            //line 37
+            try {
+            var processBuilder = new ProcessBuilder();
+            
+            if (command.startsWith("nano")) { // for nano run terminator -e nano 
+                processBuilder.command("terminator","-e",command);
+            } else {
+                processBuilder.command(command);
+            }
+            
+            var process = processBuilder.start();
+            
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            BufferedReader errorReader = new BufferedReader(new InputStreamReader(process.getErrorStream()));
+            
+            Platform.runLater(() -> outputTextArea.appendText("Output:\n"));
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                final String outputLine = line;
+                Platform.runLater(() -> outputTextArea.appendText(outputLine + "\n"));
+            }
+
+            while ((line = errorReader.readLine()) != null) {
+                final String errorLine = line;
+                Platform.runLater(() -> outputTextArea.appendText(errorLine + "\n"));
+            }
+
+            int exitCode = process.waitFor();
+            Platform.runLater(() -> outputTextArea.appendText("Command exited with code: " + exitCode + "\n")); 
+            Platform.runLater(() -> outputTextArea.appendText("\n")); 
+
+        } catch (IOException | InterruptedException e) {
+            Platform.runLater(() -> outputTextArea.appendText("An error occurred while executing the command: " + e.getMessage() + "\n")); 
         }
         
                 
+        }
+       
     }
+        
     
     @FXML
     private void returnHome(ActionEvent event) {
