@@ -21,6 +21,9 @@ public class PrimaryController {
 
     @FXML
     private Button registerBtn;
+    
+    @FXML
+    private Button consoleButton;
 
     @FXML
     private TextField userTextField;
@@ -46,6 +49,28 @@ public class PrimaryController {
             e.printStackTrace();
         }
     }
+    
+    
+    //button to switch to console emulator, can move later
+    @FXML
+    private void switchToConsole(ActionEvent event) {
+        Stage secondaryStage = new Stage();
+        Stage primaryStage = (Stage) consoleButton.getScene().getWindow();
+        try {
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(getClass().getResource("console.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, 640, 480);
+            secondaryStage.setScene(scene);
+            secondaryStage.setTitle("Console Emulator");
+            secondaryStage.show();
+            primaryStage.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    
     
     private void dialogue(String headerMsg, String contentMsg) {
         Stage secondaryStage = new Stage();

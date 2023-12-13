@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/20.0.1" fx:controller="com.mycompany.javafxapplication1.ConsoleController">
+   <children>
+      <TextField fx:id="inputTextField" layoutX="199.0" layoutY="312.0" prefHeight="24.0" prefWidth="202.0" />
+      <Label layoutX="239.0" layoutY="24.0" text="Console emulation" />
+      <Button fx:id="executeButton" layoutX="416.0" layoutY="312.0" mnemonicParsing="false" onAction="#executeCommand" text="Execute Command" />
+      <Button fx:id="homeButton" layoutX="416.0" layoutY="349.0" mnemonicParsing="false" onAction="#returnHome" text="Back to home" />
+      <TextArea fx:id="outputTextArea" layoutX="15.0" layoutY="71.0" prefHeight="200.0" prefWidth="568.0" />
+   </children>
+</AnchorPane>
