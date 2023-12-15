@@ -53,6 +53,7 @@ public class ConsoleController implements Initializable {
     @FXML
     private void executeCommand(ActionEvent event) {
         String command = inputTextField.getText();
+        String [] cmd= command.split(" ");
         String firstPartOfCommand = extractFirstWord(command);
         
         if (!isValidCommand(firstPartOfCommand)) { // if statement that passes the input to isValidCOmmand function to check if the input starts with a valid command
@@ -63,9 +64,12 @@ public class ConsoleController implements Initializable {
             var processBuilder = new ProcessBuilder();
             
             if (command.startsWith("nano")) { // for nano run terminator -e nano 
-                processBuilder.command("terminator","-e",command);
+               String fullcmd="terminator -e "+command;
+               String [] cmdTmp= fullcmd.split(" ");
+                       
+                processBuilder.command(cmdTmp);
             } else {
-                processBuilder.command(command);
+                processBuilder.command(cmd);
             }
             
             var process = processBuilder.start();
